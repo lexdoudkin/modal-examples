@@ -2,18 +2,18 @@
 # lambda-test: false  # requires a Minds account, API key and Audience
 # ---
 
-# # Rank generated images with a simulated audience using Minds
+# # Rank generated images with a simulated audience using Mosaic by Minds
 
 # You generated a few images, ads or video clips on Modal. Which one will your audience
 # prefer, and why?
 
-# This example sends a set of alternatives to [Minds](https://getminds.ai), which shows them to a
+# This example sends a set of alternatives to Mosaic by [Minds](https://getminds.ai), which shows them to a
 # simulated Audience from your own Minds account and returns a ranking per Audience, the winners,
 # example reasons, and a link to the saved Study in Minds. It is the step after generation: put
 # it at the end of any image or video pipeline and keep the variant your audience prefers.
 
 # The example holds no model and needs no GPU. A small CPU Function forwards the request to a
-# public Minds endpoint, which itself runs on Modal, with your own Minds API key.
+# public Mosaic endpoint, which itself runs on Modal, with your own Minds API key.
 # Minds usage counts against your Minds plan.
 
 # ## Setup
@@ -38,7 +38,7 @@ import uuid
 
 import modal
 
-app = modal.App("example-minds-audience-preference")
+app = modal.App("example-minds-mosaic")
 
 image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
     "requests==2.32.5"
@@ -51,7 +51,7 @@ image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
 
 MINDS_PREFERENCE_URL = os.environ.get(
     "MINDS_PREFERENCE_URL",
-    "https://getminds--minds-audience-preference-public-publicprefere-300b27.us-east.modal.direct",
+    "https://getminds--mosaic-api.us-east.modal.direct",
 )
 
 # By default we compare two sample creatives. In your own pipeline, pass the public URLs of the
